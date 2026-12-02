@@ -2,3 +2,4 @@
 /.stack-work
 /ghci
 /stack.yaml.lock
+dist-newstyle
