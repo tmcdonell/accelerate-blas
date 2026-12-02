@@ -28,8 +28,6 @@ import Foreign.Marshal                                              ( with )
 import qualified Foreign.CUDA.Ptr                                   as CUDA
 import qualified Foreign.CUDA.BLAS                                  as BLAS
 
-import Control.Monad.Reader
-
 
 -- NOTE: cuBLAS requires that matrices are stored in column-major order
 -- (Fortran-style), but Accelerate uses a C-style convention where matrices are
@@ -76,7 +74,7 @@ gemm' nR opA opB ((((), alpha), matA), matB) = do
 
   --
   future <- new
-  stream <- asks ptxStream
+  stream <- asksParState ptxStream
   matC   <- allocateRemote aR (((), m), n)
   alpha' <- indexRemote eR alpha 0
   ()     <- liftPar $
