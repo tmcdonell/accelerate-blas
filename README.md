@@ -23,6 +23,8 @@ Accelerate backend as a dependency:
   - `llvm-ptx`: For NVIDIA GPUs
   - `llvm-cpu`: For multicore CPUs
 
+See [INSTALLATION.md](INSTALLATION.md) for build and test instructions.
+
 Contributions and bug reports are welcome! Please get in touch to let us know
 which missing operations you would like to see added to the library. Please feel
 free to contact me through [GitHub][GitHub] or [gitter.im][gitter.im].

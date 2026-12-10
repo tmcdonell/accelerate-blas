@@ -20,7 +20,7 @@ import Data.Array.Accelerate.LLVM.PTX
 import Data.Array.Accelerate.LLVM.PTX.Foreign
 import Data.Array.Accelerate.Numeric.LinearAlgebra.LLVM.PTX.Base
 
-import Control.Monad.State
+import Control.Monad.Reader                                         ( asks )
 import Control.Concurrent.MVar
 import Data.IntMap.Strict                                           ( IntMap )
 import System.IO.Unsafe
@@ -44,7 +44,7 @@ import Prelude                                                      hiding ( loo
 --
 withBLAS :: (BLAS.Handle -> LLVM PTX b) -> LLVM PTX b
 withBLAS k = do
-  lc <- gets (deviceContext . ptxContext)
+  lc <- asks (deviceContext . ptxContext)
   h  <- liftIO $
           withLifetime lc    $ \ctx ->
           modifyMVar handles $ \im  ->
